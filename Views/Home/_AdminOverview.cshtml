@@ -1,0 +1,60 @@
+<div class="dashboard">
+    <div class="metric-grid">
+        <article>
+            <span>ACTIVE RESERVATIONS</span>
+            <strong>2</strong>
+            <small>1 confirmed · across all suits</small>
+        </article>
+        <article>
+            <span>UPCOMING RENTALS</span>
+            <strong>2</strong>
+            <small>Next 30 days</small>
+        </article>
+        <article>
+            <span>PAYMENTS TO VERIFY</span>
+            <strong>₱6.8k</strong>
+            <small>GCash &amp; bank transfer</small>
+        </article>
+        <article>
+            <span>AVAILABLE SUITS</span>
+            <strong>@SuitUpViewModel.Suits.Sum(suit => suit.Available)</strong>
+            <small>Across @SuitUpViewModel.Suits.Count styles</small>
+        </article>
+    </div>
+    <section class="panel chart-panel">
+        <div class="panel-heading">
+            <h2>Bookings this month</h2>
+            <span>Last 10 weeks</span>
+        </div>
+        <div class="bars" aria-hidden="true">
+            @foreach (var height in new[] { 35, 58, 42, 75, 52, 86, 67, 92, 61, 79 })
+            {
+                <span style="height:@(height)%"></span>
+            }
+        </div>
+    </section>
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Today’s handovers</h2>
+            <span>2 scheduled</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>RES-2412</td>
+                        <td>Alex Santos</td>
+                        <td>Midnight in Manila</td>
+                        <td>Delivery · 2:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>RES-2408</td>
+                        <td>Paolo Reyes</td>
+                        <td>The Modern Classic</td>
+                        <td>Collection · 5:30 PM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

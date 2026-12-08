@@ -1,0 +1,124 @@
+@model SuitUpViewModel
+<main>
+    <section class="hero">
+        <div class="hero__copy">
+            <p class="kicker">RENTED FOR THE MOMENT</p>
+            <h1>Good things<br>happen in a<br><em>great suit.</em></h1>
+            <p class="hero__body">The right fit for the days worth remembering. Find your look, pick your dates, and we’ll take care of the rest.</p>
+            <div class="hero__actions">
+                <a class="primary" href="#collection">Find your fit ↗</a>
+                <a class="text-link" href="#how">How renting works ↓</a>
+            </div>
+            <div class="hero__note">
+                <strong>✳</strong>
+                <span>Try it on for<br><b>₱1,200 / day</b></span>
+                <i></i>
+                <span>Delivery and<br>collection included</span>
+            </div>
+        </div>
+        <div class="hero__image">
+            <img src="~/assets/43b0d.png" alt="The Modern Classic suit on display">
+            <span>THE MODERN CLASSIC</span>
+            <span>01 / @SuitUpViewModel.Suits.Count.ToString("D2")</span>
+        </div>
+    </section>
+
+    <section class="collection section" id="collection">
+        <div class="section-heading">
+            <div>
+                <p class="kicker">YOUR MOMENT, YOUR LOOK</p>
+                <h2>Made to show up.</h2>
+            </div>
+            <p>Great suits for good days, big nights, and everything worth remembering after.</p>
+        </div>
+        <div class="filters">
+            <span class="active">THE RENTAL EDIT</span>
+            <span>ALL PIECES</span>
+            <span>All styles⌄</span>
+            <span>Wedding⌄</span>
+            <span>Business⌄</span>
+            <span>Occasion⌄</span>
+            <label>⌕ <input aria-label="Find your look" placeholder="Find your look" data-suit-search></label>
+        </div>
+        <div class="product-grid">
+            @foreach (var suit in SuitUpViewModel.Suits)
+            {
+                var productUrl = $"/product/{suit.Slug}";
+                <article class="product-card" data-suit="@($"{suit.Name} {suit.Category} {suit.Color}")">
+                    <a class="product-card__image" href="@productUrl" aria-label="View @suit.Name">
+                        <img src="@Url.Content($"~/assets/{suit.Image}")" alt="@suit.Name" loading="lazy">
+                        <span>@(suit.Category == "Classic" ? "THE EVERYDAY ICON" : suit.Category.ToUpperInvariant())</span>
+                        <span class="heart" aria-hidden="true">♡</span>
+                    </a>
+                    <div class="eyebrow-row">
+                        <span>@suit.Category</span>
+                        <span>S · M · L · XL</span>
+                    </div>
+                    <h3><a href="@productUrl">@suit.Name</a></h3>
+                    <div class="price-row">
+                        <strong>@SuitUpViewModel.Money(suit.Price)</strong>
+                        <span>/ day</span>
+                        <a href="@productUrl">EXPLORE SUIT ↗</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="how" id="how">
+        <div>
+            <p class="kicker kicker--light">THE SUITUP WAY</p>
+            <h2>Make room for<br><em>the moment.</em></h2>
+            <p>Good style should feel easy. So we’ve made renting yours feel that way, too.</p>
+            <a class="light-button" href="#collection">Find your suit ↗</a>
+        </div>
+        <ol>
+            <li>
+                <span>01</span>
+                <div>
+                    <h3>Pick your look</h3>
+                    <p>Find a style that feels like you. Check the size guide and choose how many days you need it.</p>
+                </div>
+                <b>↗</b>
+            </li>
+            <li>
+                <span>02</span>
+                <div>
+                    <h3>Choose your dates</h3>
+                    <p>See availability for your size and save the dates.</p>
+                </div>
+                <b>↗</b>
+            </li>
+            <li>
+                <span>03</span>
+                <div>
+                    <h3>We bring it to you</h3>
+                    <p>We deliver your rental and handle collection after your return.</p>
+                </div>
+                <b>↗</b>
+            </li>
+        </ol>
+    </section>
+
+    <section class="details section" id="details">
+        <div>
+            <p class="kicker">GOOD TO KNOW</p>
+            <h2>The details,<br>thought through.</h2>
+        </div>
+        <article>
+            <span>▣</span>
+            <h3>Know before you book</h3>
+            <p>Size guide, ID checks, and collection dates before you check out.</p>
+        </article>
+        <article>
+            <span>↗</span>
+            <h3>Delivery, then collection</h3>
+            <p>We bring the look and return for it when your moment is over.</p>
+        </article>
+        <article>
+            <span>↗</span>
+            <h3>Pay a part to reserve</h3>
+            <p>A reservation fee secures your dates. Settle the balance before delivery.</p>
+        </article>
+    </section>
+</main>

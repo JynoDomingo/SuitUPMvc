@@ -1,0 +1,65 @@
+@model SuitUpViewModel
+@{
+    var isAdmin = Model.Screen == "admin";
+}
+<!doctype html>
+<html lang="en" id="top">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SuitUP suit rental demo for Metro Manila.">
+    <title>SuitUP Rentals</title>
+    <link rel="icon" type="image/png" href="~/favicon.png">
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
+    @if (Model.Screen == "home")
+    {
+        <script src="~/js/suit-search.js" asp-append-version="true" defer></script>
+    }
+</head>
+<body>
+<div class="site">
+    <div class="announcement">
+        <span>Made for your next big moment</span>
+        <span>Delivery &amp; collection across Metro Manila ↗</span>
+    </div>
+    <header class="header">
+        <a class="plain" href="/" aria-label="SuitUP home"><partial name="_Logo" model="false" /></a>
+        @if (!isAdmin)
+        {
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/#collection">The collection</a>
+                <a href="/#how">How it works</a>
+                <a href="/#details">The details</a>
+            </nav>
+        }
+        <div class="header-actions">
+            <a class="team-link" href="@(isAdmin ? "/" : "/admin")">@(isAdmin ? "Back to the shop" : "For the team") ↗</a>
+            @if (isAdmin)
+            {
+                <a class="account-button" href="/admin" aria-label="Admin account">MR</a>
+            }
+            else
+            {
+                <a class="account-button" href="/signin" aria-label="Open account"><span class="person-icon" aria-hidden="true"></span></a>
+            }
+        </div>
+    </header>
+    @RenderBody()
+    @if (!isAdmin)
+    {
+        <footer class="footer">
+            <div class="footer__top">
+                <a class="plain" href="/" aria-label="SuitUP home"><partial name="_Logo" model="true" /></a>
+                <span>Look sharp. Book smart.</span>
+                <a href="mailto:hello@suitup.demo">Questions? Talk to us ↗</a>
+            </div>
+            <div class="footer__bottom">
+                <span>© 2026 SUITUP RENTALS · DEMO EXPERIENCE</span>
+                <span>BUILT FOR THE DAYS THAT MATTER</span>
+                <a href="#top">BACK TO TOP ↑</a>
+            </div>
+        </footer>
+    }
+</div>
+</body>
+</html>

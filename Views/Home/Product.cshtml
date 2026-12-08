@@ -1,0 +1,51 @@
+@model SuitUpViewModel
+@{
+    var suit = Model.Product;
+}
+
+<main class="app-main">
+    <partial name="_Tabs" model="Model" />
+    <section class="card detail-card">
+        <partial name="_CardHeading" model='new CardHeading("SUIT DETAILS", suit.Name, $"{suit.Color} · {suit.Category}", "/")' />
+        <div class="detail-grid">
+            <img class="detail-image" src="@Url.Content($"~/assets/{suit.Image}")" alt="@suit.Name">
+            <form class="detail-copy" method="post" asp-route="Reserve" asp-route-detail="@suit.Slug">
+                <h2>@suit.Name</h2>
+                <p>@suit.Description</p>
+                <p class="large-price">@SuitUpViewModel.Money(suit.Price) <small>per day · illustrative demo price</small></p>
+                <fieldset>
+                    <legend>CHOOSE A SIZE <a href="/size-guide/@suit.Slug">SIZE GUIDE</a></legend>
+                    <div class="size-row">
+                        @foreach (var size in SuitUpViewModel.Sizes)
+                        {
+                            <label>
+                                <input type="radio" name="size" value="@size" checked="@(size == Model.Selection.Size)" required>
+                                <span>@size</span>
+                            </label>
+                        }
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>CHOOSE YOUR RENTAL DATES</legend>
+                    <div class="date-row">
+                        <label>FROM<input type="date" name="from" value="@Model.Selection.From.ToString("yyyy-MM-dd")" required></label>
+                        <label>TO<input type="date" name="to" value="@Model.Selection.To.ToString("yyyy-MM-dd")" required></label>
+                    </div>
+                </fieldset>
+                <div asp-validation-summary="ModelOnly" role="status"></div>
+                <div class="availability">
+                    <span></span>
+                    <div>
+                        <strong>Available for these dates · demo</strong>
+                        <small>Delivery and collection included</small>
+                    </div>
+                </div>
+                <button class="primary wide" type="submit">Continue to checkout ↗</button>
+                <div class="micro-row">
+                    <span>Pay 30% to reserve</span>
+                    <span>Free date changes up to 7 days</span>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>

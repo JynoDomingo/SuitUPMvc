@@ -1,0 +1,55 @@
+@model SuitUpViewModel
+@{
+    var productUrl = $"/product/{Model.Product.Slug}";
+}
+
+<main class="app-main min-page">
+    <partial name="_Tabs" model="Model" />
+    <section class="card compact-card">
+        <partial name="_CardHeading" model='new CardHeading("FIND YOUR FIT", "Size guide.", "Suit measurements are in inches.", productUrl)' />
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Size</th>
+                        <th>Chest</th>
+                        <th>Waist</th>
+                        <th>Shoulder</th>
+                        <th>Sleeve</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>S</td>
+                        <td>36–38</td>
+                        <td>30–32</td>
+                        <td>17</td>
+                        <td>24</td>
+                    </tr>
+                    <tr>
+                        <td>M</td>
+                        <td>38–40</td>
+                        <td>32–34</td>
+                        <td>18</td>
+                        <td>25</td>
+                    </tr>
+                    <tr>
+                        <td>L</td>
+                        <td>40–42</td>
+                        <td>34–36</td>
+                        <td>19</td>
+                        <td>25.5</td>
+                    </tr>
+                    <tr>
+                        <td>XL</td>
+                        <td>42–44</td>
+                        <td>36–38</td>
+                        <td>20</td>
+                        <td>26</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="hint">Between sizes? Choose the larger size or talk to our fit team.</p>
+    </section>
+</main>

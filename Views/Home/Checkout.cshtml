@@ -1,0 +1,94 @@
+@model SuitUpViewModel
+@{
+    var suit = Model.Product;
+    var productUrl = $"/product/{suit.Slug}";
+}
+
+<main class="app-main min-page">
+    <partial name="_Tabs" model="Model" />
+    @if (Model.Detail == "complete")
+    {
+        <section class="card compact-card success-card">
+            <partial name="_CardHeading" model='new CardHeading("RESERVATION RECEIVED", "We’ve got the details.", "Your demo reservation is confirmed.", "/")' />
+            <div class="notice">Demo booking reference RES-DEMO-2412</div>
+            <dl>
+                <div>
+                    <dt>Your rental</dt>
+                    <dd>@suit.Name · Size @Model.Selection.Size</dd>
+                </div>
+                <div>
+                    <dt>Rental dates</dt>
+                    <dd>@Model.RentalDates</dd>
+                </div>
+                <div>
+                    <dt>Demo amount</dt>
+                    <dd>@SuitUpViewModel.Money(Model.Deposit)</dd>
+                </div>
+            </dl>
+            <a class="primary wide" href="/account">View my reservation ↗</a>
+        </section>
+    }
+    else if (Model.Detail == "payment")
+    {
+        <section class="card compact-card">
+            <partial name="_CardHeading" model='new CardHeading("CHECKOUT · 02", "Choose how to pay.", "Pay the reservation fee now. Settle the balance before delivery.", productUrl)' />
+            <form class="form-stack" method="post" asp-route="Pay">
+                <label>
+                    PAYMENT METHOD
+                    <select>
+                        <option>GCash</option>
+                        <option>Bank transfer</option>
+                        <option>Card</option>
+                    </select>
+                </label>
+                <div class="notice">Demo checkout only. No actual payment will be processed.</div>
+                <label>ACCOUNT NAME<input value="Alex Santos"></label>
+                <label>REFERENCE NUMBER<input placeholder="Enter payment reference"></label>
+                <dl>
+                    <div>
+                        <dt>Rental total</dt>
+                        <dd>@SuitUpViewModel.Money(Model.Total)</dd>
+                    </div>
+                    <div>
+                        <dt>Reservation fee (30%)</dt>
+                        <dd>@SuitUpViewModel.Money(Model.Deposit)</dd>
+                    </div>
+                </dl>
+                <button class="primary wide" type="submit">Submit demo payment ↗</button>
+                <a class="text-link centered" href="/checkout/details">← Back to details</a>
+            </form>
+        </section>
+    }
+    else
+    {
+        <section class="card checkout-card">
+            <partial name="_CardHeading" model='new CardHeading("CHECKOUT · 01", "A few last details.", "Confirm where your SuitUP rental should go.", productUrl)' />
+            <div class="checkout-grid">
+                <aside>
+                    <img src="@Url.Content($"~/assets/{suit.Image}")" alt="">
+                    <h3>@suit.Name</h3>
+                    <p>Size @Model.Selection.Size · @Model.RentalDates</p>
+                    <dl>
+                        <div>
+                            <dt>Rental</dt>
+                            <dd>@SuitUpViewModel.Money(Model.Total)</dd>
+                        </div>
+                        <div>
+                            <dt>Delivery</dt>
+                            <dd>Included</dd>
+                        </div>
+                    </dl>
+                </aside>
+                <form class="form-grid" method="post" asp-route="Delivery">
+                    <label>FULL NAME<input value="Alex Santos"></label>
+                    <label>MOBILE NUMBER<input type="tel" value="0917 555 0123"></label>
+                    <label>EMAIL ADDRESS<input type="email" value="customer@suitup.demo"></label>
+                    <label>DELIVERY CITY<input value="Makati City"></label>
+                    <label class="span-2">DELIVERY ADDRESS<textarea>120 Dela Rosa Street, Legazpi Village</textarea></label>
+                    <label class="span-2">NOTES<textarea placeholder="Building access, preferred collection time, or fit notes"></textarea></label>
+                    <button class="primary wide span-2" type="submit">Continue to payment ↗</button>
+                </form>
+            </div>
+        </section>
+    }
+</main>

@@ -1,0 +1,10 @@
+@model CardHeading
+
+<div class="card-heading">
+    <div>
+        <p class="kicker">@Model.Kicker</p>
+        <h1>@Model.Title</h1>
+        <p>@Model.Subtitle</p>
+    </div>
+    <a class="close" href="@Model.CloseUrl" aria-label="Close">×</a>
+</div>

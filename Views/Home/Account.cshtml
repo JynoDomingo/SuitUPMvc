@@ -1,0 +1,78 @@
+@model SuitUpViewModel
+@{
+    var tabs = new (string Key, string Title)[]
+    {
+        ("reservations", "Reservations"),
+        ("delivery", "Delivery details"),
+        ("payments", "Payment methods"),
+        ("profile", "Profile")
+    };
+    var activeTab = tabs.FirstOrDefault(item => item.Key == Model.Detail);
+    if (activeTab.Key is null)
+        activeTab = tabs[0];
+
+    string[] labels = activeTab.Key switch
+    {
+        "delivery" => ["Address", "City / municipality", "Delivery notes"],
+        "payments" => ["Payment preference", "GCash mobile number", "Billing name"],
+        _ => ["Full name", "Email address", "Mobile number"]
+    };
+}
+
+<main class="app-main">
+    <partial name="_Tabs" model="Model" />
+    <section class="card account-card">
+        <partial name="_CardHeading" model='new CardHeading("YOUR SUITUP", "Good to see you, Alex.", "customer@suitup.demo · Mobile verified · demo", "/")' />
+        <nav class="subtabs" aria-label="Account">
+            @foreach (var item in tabs)
+            {
+                <a href="/account/@item.Key" class="@(item.Key == activeTab.Key ? "active" : null)">@item.Title</a>
+            }
+        </nav>
+        @if (activeTab.Key == "reservations")
+        {
+            <div class="reservation">
+                <div class="reservation__top">
+                    <div>
+                        <h3>@Model.Product.Name</h3>
+                        <p>RES-DEMO-2412 · @Model.Selection.Size × 1</p>
+                    </div>
+                    <span class="status">CONFIRMED</span>
+                </div>
+                <dl>
+                    <div>
+                        <dt>Rental dates</dt>
+                        <dd>@Model.RentalDates</dd>
+                    </div>
+                    <div>
+                        <dt>Delivery</dt>
+                        <dd>@(Model.HasPreviousBooking ? "To be arranged · demo" : "11 June · Makati City")</dd>
+                    </div>
+                    <div>
+                        <dt>Payment</dt>
+                        <dd>Demo reservation fee paid</dd>
+                    </div>
+                    <div>
+                        <dt>Balance</dt>
+                        <dd>@SuitUpViewModel.Money(Model.Total - Model.Deposit) due</dd>
+                    </div>
+                </dl>
+                @if (Model.HasPreviousBooking)
+                {
+                    <a class="secondary" href="/checkout/complete">View booking details ↗</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="account-form">
+                <h2>@activeTab.Title</h2>
+                <p>Demo account details.</p>
+                @foreach (var label in labels)
+                {
+                    <label>@label.ToUpperInvariant()<input value="@(label.StartsWith("City") ? "Makati City" : "")" placeholder="@label"></label>
+                }
+            </div>
+        }
+    </section>
+</main>

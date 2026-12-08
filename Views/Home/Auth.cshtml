@@ -1,0 +1,43 @@
+@model SuitUpViewModel
+@{
+    var isSignUp = Model.Screen == "signup";
+    var formClass = isSignUp ? "form-grid" : "form-stack";
+    var heading = isSignUp
+        ? new CardHeading("YOUR ACCOUNT", "Start with SuitUP.", "Preview the account creation flow with sample details.", "/")
+        : new CardHeading("WELCOME BACK", "Good to see you.", "Open the demo account to view reservations.", "/");
+}
+
+<main class="app-main min-page">
+    <partial name="_Tabs" model="Model" />
+    <section class="card auth-card">
+        <partial name="_CardHeading" model="heading" />
+        <form class="@formClass" method="post" asp-route="@(isSignUp ? "SignUpDemoAccount" : "SignInDemoAccount")">
+            @if (isSignUp)
+            {
+                <label>FULL NAME<input placeholder="Sample full name" required></label>
+            }
+            <label>EMAIL ADDRESS<input type="email" value="@(isSignUp ? "" : "admin@suitup.demo")" placeholder="you@example.com" required></label>
+            @if (isSignUp)
+            {
+                <label>PHILIPPINE MOBILE<input type="tel" placeholder="09XXXXXXXXX" required></label>
+                <label>DELIVERY CITY / MUNICIPALITY<input placeholder="e.g. Makati City" required></label>
+            }
+            <label>DEMO PASSWORD<input type="password" placeholder="Enter a sample password" autocomplete="off" required></label>
+            @if (isSignUp)
+            {
+                <label>DEMO MOBILE CODE<input inputmode="numeric" placeholder="Enter 123456" required></label>
+            }
+            <button class="primary wide @(isSignUp ? "span-2" : null)" type="submit">@(isSignUp ? "Create demo account" : "Sign in") ↗</button>
+        </form>
+        <p class="form-foot">
+            @if (isSignUp)
+            {
+                <text>Already have an account? <a href="/signin">Sign in</a></text>
+            }
+            else
+            {
+                <text>Create an account · <a href="/signup">Create account</a></text>
+            }
+        </p>
+    </section>
+</main>

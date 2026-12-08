@@ -1,0 +1,181 @@
+@model SuitUpViewModel
+@{
+    var tabs = new (string Key, string Title, string Icon)[]
+    {
+        ("overview", "Overview", "◫"),
+        ("reservations", "Reservations", "▤"),
+        ("inventory", "Inventory", "▧"),
+        ("clients", "Clients", "♧"),
+        ("payments", "Payments", "₱"),
+        ("settings", "Settings", "⚙"),
+        ("audit", "Audit log", "≡")
+    };
+    var activeTab = tabs.FirstOrDefault(item => item.Key == Model.Detail);
+    if (activeTab.Key is null)
+        activeTab = tabs[0];
+
+    var (actionLabel, modalTitle) = activeTab.Key switch
+    {
+        "reservations" => ("+ New reservation", "Start a reservation."),
+        "inventory" => ("+ Add a suit", "Add a suit."),
+        "payments" => ("Re-evaluate balance", "Re-evaluate balance."),
+        _ => ("", "")
+    };
+    var tabUrl = $"/admin/{activeTab.Key}";
+    var actionUrl = $"{tabUrl}?edit=true";
+    var showModal = actionLabel.Length > 0 && Context.Request.Query["edit"] == "true";
+
+    string[][] rows = activeTab.Key switch
+    {
+        "reservations" =>
+        [
+            ["RES-2412", "Alex Santos", "Midnight in Manila", "12–15 Jun", "Confirmed"],
+            ["RES-2411", "Paolo Reyes", "The Modern Classic", "18–21 Jun", "Payment review"],
+            ["RES-2408", "Mia Cruz", "After-Hours Tux", "22–24 Jun", "Draft"]
+        ],
+        "inventory" => SuitUpViewModel.Suits.Select(suit => new[]
+        {
+            suit.Name, suit.Color, $"S: {suit.Stock.Small} · M: {suit.Stock.Medium} · L: {suit.Stock.Large}",
+            $"{suit.Available} available"
+        }).ToArray(),
+        "clients" =>
+        [
+            ["Alex Santos", "customer@suitup.demo", "1 reservation", "₱4,060 balance"],
+            ["Paolo Reyes", "paolo@example.com", "2 reservations", "Paid"],
+            ["Mia Cruz", "mia@example.com", "1 reservation", "₱2,400 balance"]
+        ],
+        "payments" =>
+        [
+            ["PAY-3021", "Alex Santos", "GCash", "₱1,740", "Verified"],
+            ["PAY-3020", "Paolo Reyes", "Bank transfer", "₱2,160", "Review"],
+            ["PAY-3018", "Mia Cruz", "GCash", "₱1,800", "Review"]
+        ],
+        "audit" =>
+        [
+            ["Today · 09:42", "Mika Reyes", "Updated RES-2412 to Confirmed"],
+            ["Yesterday · 16:18", "Mika Reyes", "Verified PAY-3021"],
+            ["12 Jun · 11:06", "System", "Created customer account for Alex Santos"],
+            ["10 Jun · 14:22", "Mika Reyes", "Adjusted Midnight in Manila inventory"]
+        ],
+        _ => []
+    };
+}
+
+<main class="admin-shell">
+    <aside class="admin-sidebar">
+        <partial name="_Logo" model="true" />
+        <p>WORKSPACE</p>
+        <nav aria-label="Admin workspace">
+            @foreach (var item in tabs)
+            {
+                <a href="/admin/@item.Key" class="@(item.Key == activeTab.Key ? "active" : null)"><span aria-hidden="true">@item.Icon</span>@item.Title</a>
+            }
+        </nav>
+        <div class="admin-user">
+            <span>M</span>
+            <div>Mika Reyes<small>Administrator · demo</small></div>
+        </div>
+    </aside>
+    <section class="admin-content">
+        <nav class="admin-mobile-tabs" aria-label="Admin workspace">
+            @foreach (var item in tabs)
+            {
+                <a href="/admin/@item.Key" class="@(item.Key == activeTab.Key ? "active" : null)">@item.Title</a>
+            }
+        </nav>
+        <div class="admin-heading">
+            <div>
+                @if (activeTab.Key == "overview")
+                {
+                    <h1><em>Good morning,</em> Mika.</h1>
+                    <p>Here’s what’s happening with SuitUP today. · Demo data</p>
+                }
+                else
+                {
+                    <h1>@activeTab.Title</h1>
+                    <p>Manage @activeTab.Title.ToLowerInvariant() across the SuitUP workspace.</p>
+                }
+            </div>
+            <div>
+                @if (actionLabel.Length > 0)
+                {
+                    <a class="primary" href="@actionUrl">@actionLabel</a>
+                }
+                <a class="text-link" href="/">Back to shop ↗</a>
+            </div>
+        </div>
+
+        @switch (activeTab.Key)
+        {
+            case "overview":
+                <partial name="_AdminOverview" />
+                break;
+
+            case "settings":
+                <section class="panel settings">
+                    <div class="panel-heading">
+                        <h2>System settings</h2>
+                        <span>Demo workspace</span>
+                    </div>
+                    <div class="form-grid">
+                        <label>BUSINESS NAME<input value="SuitUP Rentals"></label>
+                        <label>CONTACT EMAIL<input value="hello@suitup.demo"></label>
+                        <label>DEFAULT DELIVERY CITY<input value="Metro Manila"></label>
+                        <label>RESERVATION FEE<select><option>30%</option><option>40%</option></select></label>
+                        <label class="span-2">BOOKING NOTES<textarea>Delivery and collection times are confirmed one day before.</textarea></label>
+                    </div>
+                </section>
+                break;
+
+            default:
+                <section class="panel admin-table-panel">
+                    <div class="panel-heading">
+                        <h2>@(activeTab.Key == "inventory" ? "Suit inventory" : activeTab.Title)</h2>
+                        <span>@(activeTab.Key == "audit" ? "Recent workspace activity" : $"{rows.Length} records")</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <tbody>
+                                @foreach (var row in rows)
+                                {
+                                    <tr>
+                                        @for (var column = 0; column < row.Length; column++)
+                                        {
+                                            <td>
+                                                @if (column == 0 && activeTab.Key == "payments")
+                                                {
+                                                    <a class="text-link" href="@actionUrl">@row[column]</a>
+                                                }
+                                                else
+                                                {
+                                                    @row[column]
+                                                }
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                break;
+        }
+    </section>
+
+    @if (showModal)
+    {
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="@modalTitle">
+            <section class="card admin-modal">
+                <partial name="_CardHeading" model='new CardHeading("SUITUP ADMIN", modalTitle, "Preview this form in the demo workspace.", tabUrl)' />
+                <form class="form-grid" action="@tabUrl" method="get">
+                    <label>CLIENT / ITEM<input placeholder="Start typing a name"></label>
+                    <label>STATUS<select><option>Draft</option><option>Confirmed</option></select></label>
+                    <label>START DATE<input type="date"></label>
+                    <label>END DATE<input type="date"></label>
+                    <label class="span-2">INTERNAL NOTES<textarea placeholder="Optional notes for the team"></textarea></label>
+                    <button class="primary span-2" type="submit">Done ↗</button>
+                </form>
+            </section>
+        </div>
+    }
+</main>

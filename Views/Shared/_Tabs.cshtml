@@ -1,0 +1,14 @@
+@model SuitUpViewModel
+
+<div class="context-row">
+    <a class="back-link" href="/">← Back to shop</a>
+    <nav class="pills" aria-label="Rental navigation">
+        <a href="/">Shop</a>
+        <a href="/account" class="@(Model.Screen == "account" ? "active" : null)">My SuitUP</a>
+        @if (Model.Screen != "account")
+        {
+            <span class="active" aria-current="page">@Model.TabTitle</span>
+        }
+    </nav>
+    <span>SUITUP · YOUR RENTAL</span>
+</div>
